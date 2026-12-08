@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrototypeBench — Real-World Robot Evaluation</title>
+  <meta name="description" content="PrototypeBench (PBench): Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#"><span class="brand-dot"></span>PrototypeBench</a>
+      <div class="nav-links">
+        <a href="#abstract">Overview</a>
+        <a href="#platform">Platform</a>
+        <a href="#rollouts">Rollout Gallery</a>
+        <a href="#vla-results">VLA Results</a>
+        <a href="#vlm-results">PBench-VLM</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="accent-rule"></div>
+      <h1 class="hero-title">PrototypeBench</h1>
+      <p class="hero-subtitle">Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding</p>
+
+      <div class="authors">
+        <span>Guoyang Xia<sup>1,*</sup></span>
+        <span>Kun Peng<sup>1,*</sup></span>
+        <span>Zeyu Liao<sup>1,*</sup></span>
+        <span>Chenbo L&uuml;<sup>1,*</sup></span>
+        <span>Haofu Yu<sup>1</sup></span>
+        <span>Shuwen Zhang<sup>1</sup></span>
+        <span>Yueyan Li<sup>1</sup></span>
+        <span>Haibo Wang<sup>1</sup></span>
+        <span>Dapeng Li<sup>1</sup></span>
+        <span>Zundi Ke<sup>1</sup></span>
+        <span>Mengke Cui<sup>1</sup></span>
+        <span>Guanlin Li<sup>1</sup></span>
+        <span>Hongjin Ji<sup>2,3</sup></span>
+        <span>Luoyang Sun<sup>4,5,3</sup></span>
+        <span>Fengfa Li<sup>3</sup></span>
+        <span>Lei Ren<sup>3</sup></span>
+        <span>Xiaojie Wang<sup>1</sup></span>
+        <span>Caixia Yuan<sup>1</sup></span>
+        <span>Fangxiang Feng<sup>1,&dagger;</sup></span>
+      </div>
+      <div class="affiliations">
+        <span><sup>1</sup>Beijing University of Posts and Telecommunications</span>
+        <span><sup>2</sup>The Chinese University of Hong Kong, Shenzhen</span>
+        <span><sup>3</sup>Li Auto Inc.</span>
+        <span><sup>4</sup>Institute of Automation, Chinese Academy of Sciences</span>
+        <span><sup>5</sup>University of Chinese Academy of Sciences</span>
+      </div>
+      <div class="author-notes"><sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author</div>
+
+      <!-- Resource Buttons -->
+      <div class="action-bar">
+        <a class="pill-btn primary" href="assets/PrototypeBench_Paper.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Paper (PDF)
+        </a>
+        <a class="pill-btn" href="https://github.com/PBench-Team/PBench-VLA-Sim" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Code: PBench-VLA-Sim
+        </a>
+        <a class="pill-btn" href="https://github.com/PBench-Team/PBench-VLM" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Code: PBench-VLM
+        </a>
+        <a class="pill-btn" href="https://huggingface.co/datasets/PBench/PBench-Real" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Dataset: PBench-Real
+        </a>
+        <a class="pill-btn" href="https://huggingface.co/datasets/PBench/PBench-Sim" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Dataset: PBench-Sim
+        </a>
+        <a class="pill-btn" href="#bibtex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          BibTeX
+        </a>
+      </div>
+
+      <!-- Featured Project Video -->
+      <div class="hero-video-wrap">
+        <div class="hero-video-inner">
+          <video controls playsinline preload="metadata" poster="assets/images/overview_poster.jpg">
+            <source src="assets/videos/overview.mp4" type="video/mp4">
+            Your browser does not support HTML5 video playback.
+          </video>
+        </div>
+      </div>
+      <p class="hero-video-caption">
+        <strong>System Demonstration:</strong> Automated three-axis tray switching and real-world policy execution on the PrototypeBench platform (filmed with side/rear panels removed for visibility).
+      </p>
+
+      <!-- Key Stats -->
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-num">9 Tasks &middot; 4 Families</div>
+          <div class="stat-label">Modular 3D-printed fixtures across orange, gray &amp; white generalization shifts</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">180 / 180 (100%)</div>
+          <div class="stat-label">Consecutive automated tray exchanges without transport interruption</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">135 Real &middot; 675 Sim</div>
+          <div class="stat-label">Five VLA policies evaluated with r = 0.81 sim-to-real correlation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">215 Episodes &middot; 595 Qs</div>
+          <div class="stat-label">PBench-VLM fixed-evidence judging &amp; full-video temporal retrieval</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Abstract & Overview -->
+  <section class="band" id="abstract">
+    <div class="container">
+      <div class="sec-kicker">Overview</div>
+      <h2 class="sec-title">Abstract &amp; System Architecture</h2>
+
+      <div class="abstract-card">
+        <div class="abstract-card-inner">
+          Reliable real-world benchmarking of vision-language-action (VLA) policies requires not only standardized task scenes, but also reproducible physical transitions and validated process assessment. We present <strong>PrototypeBench</strong> (PBench), a manipulation benchmarking platform integrating modular 3D-printed task fixtures, an automated tray-based scene-switching mechanism verified at 100% reliability over 180 consecutive exchanges, and rule-grounded process assessment of execution videos.
+          <strong>PBench-VLA</strong> spans nine tasks across four scene families, scoring weighted partial credit, procedural rule compliance, and multi-stage prerequisites. Evaluating five VLA policies over 135 real-world trials reveals pronounced task-dependent variation, with normalized credit ranging from 19.91% to 64.44%, alongside recurring violations of non-target constraints and subtask boundaries. Across 675 multi-seed trials in corresponding MuJoCo scenes, simulation scores correlate positively with physical performance at <em>r</em> = 0.81 and preserve coarse capability tiers, yet exhibit fine-grained rank inversions, underscoring the necessity of physical testing.
+          <strong>PBench-VLM</strong> evaluates whether vision-language models (VLMs) can reliably judge robot execution across supplied clips, endpoint prerequisites, and unsegmented videos. On fixed-evidence benchmarks, one-shot Qwen3.8-27B achieves 72.68% joint action-attribute accuracy and 77.34% prerequisite accuracy, whereas full-video retrieval across 215 episodes yields only 25.09% localization recall and 17.31% joint recall at temporal IoU 0.5, with zero dangerous-event recovery. Together, these findings underscore current gaps in policy compliance and automated video judging, and offer a practical, reproducible testbed for advancing real-world robot evaluation.
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="assets/images/overview_figure.png" alt="PrototypeBench system overview diagram" loading="lazy">
+        <p class="figure-caption">
+          <strong>Figure 1. Overview of PrototypeBench.</strong> (a) Reproducible 3D-printed scenes organized on standardized trays with explicit geometry, initial states, instructions, prerequisites, and weighted scoring rules. (b) Real-world evaluation workflow integrating automated tray switching, policy execution, and visual process checks. (c) Separation of PBench-VLA policy-execution credit from PBench-VLM offline process-evaluation targets.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform & Tasks -->
+  <section class="band alt" id="platform">
+    <div class="container">
+      <div class="sec-kicker">PBench-VLA Platform</div>
+      <h2 class="sec-title">Reproducible Hardware, Simulation Correspondence &amp; Task Suite</h2>
+      <p class="sec-lead">
+        All manipulation scenes mount onto a shared 450 &times; 450 mm locating-hole tray exchanged automatically between a 3 &times; 3 storage rack and the SO-101 robot workspace, paired with matched MuJoCo 3.5.0 scenes and 1,326 demonstrations per domain.
+      </p>
+
+      <div class="tab-bar" data-tabs="platform">
+        <button class="tab-btn active" data-tab="plat-switch">Automated Scene Switching</button>
+        <button class="tab-btn" data-tab="plat-sim">Real&ndash;Simulation Correspondence</button>
+        <button class="tab-btn" data-tab="plat-tasks">9 Tasks &amp; Scoring Rules</button>
+      </div>
+
+      <!-- Tab 1: Scene Switching -->
+      <div class="tab-panel active" id="plat-switch">
+        <div class="figure-card" style="margin-top:0">
+          <img src="assets/images/scene_switching.png" alt="Scene-switching mechanism engineering diagram" loading="lazy">
+          <p class="figure-caption">
+            <strong>Automated Three-Axis Scene-Switching Mechanism.</strong> Stepper-driven ball-screw linear guides transfer 450 &times; 450 mm trays between a 3 &times; 3 storage rack and the robot workspace. Fixed fixtures register via locating pins; movable objects are retained by recessed magnets during transport.
+          </p>
+          <div class="spec-grid">
+            <div class="spec-item"><div class="k">Tray &amp; Rack</div><div class="v">450 &times; 450 mm &middot; 3 &times; 3</div></div>
+            <div class="spec-item"><div class="k">Exchange Cycle</div><div class="v">~130 s / swap</div></div>
+            <div class="spec-item"><div class="k">Theoretical X/Y/Z Res.</div><div class="v">2.78 / 2.78 / 6.25 &mu;m</div></div>
+            <div class="spec-item"><div class="k">Verified Reliability</div><div class="v">180 / 180 (100%)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Sim-Real -->
+      <div class="tab-panel" id="plat-sim">
+        <div class="figure-card" style="margin-top:0">
+          <img src="assets/images/sim_real.png" alt="Corresponding real and simulated multi-view observations" loading="lazy">
+          <p class="figure-caption">
+            <strong>Corresponding Real and Simulated Observations (Toaster Scene).</strong> Top: physical SO-101 setup; bottom: MuJoCo 3.5.0 digital twin across wrist, left-rear, and right-rear 640 &times; 480 RGB cameras at 30 Hz control. Both PBench-Real and PBench-Sim provide 1,326 matched LeRobot v2.1 trajectories covering 48 semantic instructions.
+          </p>
+          <div class="spec-grid">
+            <div class="spec-item"><div class="k">Physics Engine</div><div class="v">MuJoCo 3.5.0 (1 ms)</div></div>
+            <div class="spec-item"><div class="k">Control &amp; Timeout</div><div class="v">30 Hz &middot; 240 s / stage</div></div>
+            <div class="spec-item"><div class="k">Matched Datasets</div><div class="v">1,326 eps / domain</div></div>
+            <div class="spec-item"><div class="k">Language Tasks</div><div class="v">48 instructions</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Tasks Table -->
+      <div class="tab-panel" id="plat-tasks">
+        <div class="table-wrap" style="margin-top:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Scene &amp; Shift</th>
+                <th>Stages</th>
+                <th>Operations &amp; Weighted Scoring Points (Max 1.0 / Round)</th>
+                <th>Key Requirement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1-1</strong></td>
+                <td>Grid &middot; Orange (seen)</td>
+                <td>1</td>
+                <td>Grasp instructed color cube (0.50); place in designated cell (0.50).</td>
+                <td>Color &amp; spatial selection</td>
+              </tr>
+              <tr>
+                <td><strong>1-2</strong></td>
+                <td>Sorting &middot; Gray (shift)</td>
+                <td>1</td>
+                <td>Red rect./L-block &rarr; red box; blue/green rect. &rarr; yellow box (8 items, 0.125 each).</td>
+                <td>Attribute conjunction</td>
+              </tr>
+              <tr>
+                <td><strong>1-3</strong></td>
+                <td>Sorting &middot; White (unseen)</td>
+                <td>1</td>
+                <td>Red &rarr; red box, yellow &rarr; blue box (0.15 each); leave blue cube untouched &amp; home (0.40).</td>
+                <td>Selective inhibition</td>
+              </tr>
+              <tr>
+                <td><strong>2-1</strong></td>
+                <td>Toaster &middot; Orange (seen)</td>
+                <td>2</td>
+                <td>S1: Front bread &rarr; right slot, lever down, black button. S2: White button, lever up, left bread &rarr; rear box (0.125 each).</td>
+                <td>Source &amp; action ordering</td>
+              </tr>
+              <tr>
+                <td><strong>2-2</strong></td>
+                <td>Toaster &middot; Gray (shift)</td>
+                <td>2</td>
+                <td>S1: Unload left &rarr; rear box, right &rarr; front box. S2: Reload right slot, lever down, black button (0.125 each).</td>
+                <td>Multi-object state transfer</td>
+              </tr>
+              <tr>
+                <td><strong>2-3</strong></td>
+                <td>Toaster &middot; White (unseen)</td>
+                <td>1</td>
+                <td>Rear-box bread only &rarr; left slot, lever down, black button (0.25 each).</td>
+                <td>Unseen source constraint</td>
+              </tr>
+              <tr>
+                <td><strong>3-1, 3-2</strong></td>
+                <td>Microwave &middot; Orange / Gray</td>
+                <td>3</td>
+                <td>S1: Open door, pull drawer. S2: Place 3D-printed tiramisu block, close drawer/door, knob CW. S3: Knob CCW, open door, pull drawer (0.10 each).</td>
+                <td>Multi-stage continuity</td>
+              </tr>
+              <tr>
+                <td><strong>3-3</strong></td>
+                <td>Microwave &middot; White (unseen)</td>
+                <td>2</td>
+                <td>S1: Pull drawer (0.20). S2: Grasp/place tiramisu (0.10 each), close drawer/door, knob CW (0.20 each).</td>
+                <td>Initial-state recombination</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Rollout Gallery -->
+  <section class="band" id="rollouts">
+    <div class="container wide">
+      <div class="sec-kicker">Real-World Execution</div>
+      <h2 class="sec-title">Interactive Rollout Video Gallery (5 Policies &times; 9 Tasks)</h2>
+      <p class="sec-lead">
+        Compare all five fine-tuned VLA policies side-by-side on representative real-world rollouts (45 complete trials). Videos are encoded at 4&times; web speed; select <code>0.25&times;</code> to watch at real-time speed.
+      </p>
+
+      <div class="gallery-toolbar">
+        <div class="task-pills" id="taskPills"></div>
+        <div class="gallery-actions">
+          <select class="ctrl-select" id="rateSelect" title="Playback speed">
+            <option value="1">1&times; (4&times; Real-Time)</option>
+            <option value="0.5">0.5&times; (2&times; Real-Time)</option>
+            <option value="0.25">0.25&times; (1&times; Real-Time)</option>
+            <option value="1.5">1.5&times; (6&times; Real-Time)</option>
+          </select>
+          <button class="ctrl-btn" id="playVisibleBtn">Play Visible</button>
+          <button class="ctrl-btn" id="pauseVisibleBtn">Pause All</button>
+        </div>
+      </div>
+
+      <div id="galleryBody"></div>
+    </div>
+  </section>
+
+  <!-- VLA Benchmark Results -->
+  <section class="band alt" id="vla-results">
+    <div class="container">
+      <div class="sec-kicker">PBench-VLA Benchmarks</div>
+      <h2 class="sec-title">Real-World &amp; Simulation Policy Evaluation</h2>
+      <p class="sec-lead">
+        All five policies are fine-tuned for 50,000 steps (LR 1&times;10<sup>&minus;5</sup>) on identical 1,326-trajectory datasets within each domain. Simulation scores correlate strongly with physical performance (Pearson <em>r</em> = 0.81, Spearman <em>&rho;</em> = 0.80) and preserve coarse capability tiers, yet invert adjacent models within both top and middle tiers.
+      </p>
+
+      <div class="tab-bar" data-tabs="vla">
+        <button class="tab-btn active" data-tab="vla-overview">Real vs. Sim Overview</button>
+        <button class="tab-btn" data-tab="vla-real">Real-World Per-Task (Table 5)</button>
+        <button class="tab-btn" data-tab="vla-sim">Simulation Per-Task (Table D4)</button>
+      </div>
+
+      <!-- Tab 1: Real vs Sim -->
+      <div class="tab-panel active" id="vla-overview">
+        <div class="bar-chart-card">
+          <div class="bar-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--navy)"></span>Real-World (135 trials, 3 rounds)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--gold)"></span>MuJoCo Simulation (675 trials, 5 seeds)</span>
+          </div>
+          <div class="bar-rows">
+            <div class="bar-row">
+              <div class="bar-model">Xiaomi-Robotics-0</div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:64.44%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:47.26%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>64.44%</strong><br><span style="color:var(--gold);font-weight:700">47.26%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-model">&pi;<sub>0.5</sub></div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:54.26%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:50.13%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>54.26%</strong><br><span style="color:var(--gold);font-weight:700">50.13%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-model">&pi;<sub>0</sub></div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:42.96%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:30.54%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>42.96%</strong><br><span style="color:var(--gold);font-weight:700">30.54%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-model">LingBot-VLA-v2</div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:35.19%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:41.77%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>35.19%</strong><br><span style="color:var(--gold);font-weight:700">41.77%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-model">LingBot-VLA</div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:19.91%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:25.56%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>19.91%</strong><br><span style="color:var(--gold);font-weight:700">25.56%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Policy</th>
+                <th class="num">Real / 27</th>
+                <th class="num">Sim Avg. / 27</th>
+                <th class="num">Real (%)</th>
+                <th class="num">Sim (%)</th>
+                <th class="num">&Delta; (Sim &minus; Real, pp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&pi;<sub>0.5</sub></td><td class="num">14.650</td><td class="num best">13.535</td><td class="num">54.26</td><td class="num best">50.13</td><td class="num neg">&minus;4.13</td></tr>
+              <tr><td>Xiaomi-Robotics-0</td><td class="num best">17.400</td><td class="num">12.760</td><td class="num best">64.44</td><td class="num">47.26</td><td class="num neg">&minus;17.19</td></tr>
+              <tr><td>LingBot-VLA-v2</td><td class="num">9.500</td><td class="num">11.278</td><td class="num">35.19</td><td class="num">41.77</td><td class="num pos">+6.58</td></tr>
+              <tr><td>&pi;<sub>0</sub></td><td class="num">11.600</td><td class="num">8.245</td><td class="num">42.96</td><td class="num">30.54</td><td class="num neg">&minus;12.43</td></tr>
+              <tr><td>LingBot-VLA</td><td class="num">5.375</td><td class="num">6.900</td><td class="num">19.91</td><td class="num">25.56</td><td class="num pos">+5.65</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Real-World Breakdown -->
+      <div class="tab-panel" id="vla-real">
+        <div class="table-wrap" style="margin-top:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Task</th><th>Scene</th>
+                <th class="num">Xiaomi-Robotics-0</th><th class="num">&pi;<sub>0.5</sub></th><th class="num">&pi;<sub>0</sub></th><th class="num">LingBot-VLA-v2</th><th class="num">LingBot-VLA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1-1</td><td>Grid</td><td class="num best">2.500</td><td class="num">2.000</td><td class="num">1.500</td><td class="num">1.500</td><td class="num">1.500</td></tr>
+              <tr><td>1-2</td><td>Sorting</td><td class="num">2.250</td><td class="num best">3.000</td><td class="num">2.750</td><td class="num">2.750</td><td class="num">1.000</td></tr>
+              <tr><td>1-3</td><td>Sorting</td><td class="num">1.800</td><td class="num">1.650</td><td class="num">1.350</td><td class="num best">1.900</td><td class="num">0.750</td></tr>
+              <tr><td>2-1</td><td>Toaster</td><td class="num best">2.625</td><td class="num">2.375</td><td class="num">1.750</td><td class="num">0.875</td><td class="num">0.875</td></tr>
+              <tr><td>2-2</td><td>Toaster</td><td class="num best">1.000</td><td class="num">0.875</td><td class="num">0.750</td><td class="num">0.375</td><td class="num">0.250</td></tr>
+              <tr><td>2-3</td><td>Toaster</td><td class="num best">1.125</td><td class="num">0.250</td><td class="num">0.500</td><td class="num">0.500</td><td class="num">0.000</td></tr>
+              <tr><td>3-1</td><td>Microwave</td><td class="num best">3.000</td><td class="num">2.400</td><td class="num">1.900</td><td class="num">1.600</td><td class="num">1.000</td></tr>
+              <tr><td>3-2</td><td>Microwave</td><td class="num best">1.700</td><td class="num">1.000</td><td class="num">1.100</td><td class="num">0.000</td><td class="num">0.000</td></tr>
+              <tr><td>3-3</td><td>Microwave</td><td class="num best">1.400</td><td class="num">1.100</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.000</td></tr>
+              <tr class="summary-row"><td colspan="2">Total / 27</td><td class="num best">17.400</td><td class="num">14.650</td><td class="num">11.600</td><td class="num">9.500</td><td class="num">5.375</td></tr>
+              <tr class="summary-row"><td colspan="2">Normalized Credit (%)</td><td class="num best">64.44%</td><td class="num">54.26%</td><td class="num">42.96%</td><td class="num">35.19%</td><td class="num">19.91%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Simulation Breakdown -->
+      <div class="tab-panel" id="vla-sim">
+        <div class="table-wrap" style="margin-top:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Task</th><th>Scene</th>
+                <th class="num">&pi;<sub>0.5</sub></th><th class="num">Xiaomi-Robotics-0</th><th class="num">LingBot-VLA-v2</th><th class="num">&pi;<sub>0</sub></th><th class="num">LingBot-VLA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1-1</td><td>Grid</td><td class="num">1.200 (&minus;0.800)</td><td class="num">1.400 (&minus;1.100)</td><td class="num">1.200 (&minus;0.300)</td><td class="num best">1.800 (+0.300)</td><td class="num">1.100 (&minus;0.400)</td></tr>
+              <tr><td>1-2</td><td>Sorting</td><td class="num best">2.525 (&minus;0.475)</td><td class="num">0.800 (&minus;1.450)</td><td class="num">2.375 (&minus;0.375)</td><td class="num">0.775 (&minus;1.975)</td><td class="num">1.475 (+0.475)</td></tr>
+              <tr><td>1-3</td><td>Sorting</td><td class="num best">0.900 (&minus;0.750)</td><td class="num">0.330 (&minus;1.470)</td><td class="num">0.390 (&minus;1.510)</td><td class="num">0.390 (&minus;0.960)</td><td class="num">0.180 (&minus;0.570)</td></tr>
+              <tr><td>2-1</td><td>Toaster</td><td class="num">1.950 (&minus;0.425)</td><td class="num best">2.650 (+0.025)</td><td class="num">2.063 (+1.188)</td><td class="num">0.788 (&minus;0.963)</td><td class="num">1.363 (+0.488)</td></tr>
+              <tr><td>2-2</td><td>Toaster</td><td class="num">1.200 (+0.325)</td><td class="num best">1.313 (+0.313)</td><td class="num">1.113 (+0.738)</td><td class="num">1.113 (+0.363)</td><td class="num">0.913 (+0.663)</td></tr>
+              <tr><td>2-3</td><td>Toaster</td><td class="num">0.300 (+0.050)</td><td class="num best">1.088 (&minus;0.038)</td><td class="num">0.638 (+0.138)</td><td class="num">0.500 (0.000)</td><td class="num">0.350 (+0.350)</td></tr>
+              <tr><td>3-1</td><td>Microwave</td><td class="num">2.640 (+0.240)</td><td class="num best">2.980 (&minus;0.020)</td><td class="num">2.840 (+1.240)</td><td class="num">1.680 (&minus;0.220)</td><td class="num">0.950 (&minus;0.050)</td></tr>
+              <tr><td>3-2</td><td>Microwave</td><td class="num">1.580 (+0.580)</td><td class="num best">1.880 (+0.180)</td><td class="num">0.360 (+0.360)</td><td class="num">1.120 (+0.020)</td><td class="num">0.380 (+0.380)</td></tr>
+              <tr><td>3-3</td><td>Microwave</td><td class="num best">1.240 (+0.140)</td><td class="num">0.320 (&minus;1.080)</td><td class="num">0.300 (+0.300)</td><td class="num">0.080 (+0.080)</td><td class="num">0.190 (+0.190)</td></tr>
+              <tr class="summary-row"><td colspan="2">Sim Avg. Total / 27</td><td class="num best">13.535 (&minus;1.115)</td><td class="num">12.760 (&minus;4.640)</td><td class="num">11.278 (+1.778)</td><td class="num">8.245 (&minus;3.355)</td><td class="num">6.900 (+1.525)</td></tr>
+              <tr class="summary-row"><td colspan="2">Normalized (%)</td><td class="num best">50.13% (&minus;4.13)</td><td class="num">47.26% (&minus;17.19)</td><td class="num">41.77% (+6.58)</td><td class="num">30.54% (&minus;12.43)</td><td class="num">25.56% (+5.65)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Qualitative Failure Modes -->
+      <h3 style="margin-top:38px;font-size:19px;color:var(--navy);font-family:'Source Serif 4',Georgia,serif;">Representative Procedural Violations in Real-World Rollouts</h3>
+      <p style="margin-top:6px;font-size:14.5px;color:var(--muted);">
+        Real-world execution exposes three recurring rule-compliance failure modes that binary final-state checks fail to capture.
+      </p>
+      <div class="filmstrip-stack">
+        <div class="filmstrip-item">
+          <img src="assets/images/G1a_blue.png" alt="Task 1-3 non-target blue cube violation" loading="lazy">
+          <p class="filmstrip-cap"><strong>(a) Non-target constraint violation (Task 1-3):</strong> All policies except LingBot-VLA-v2 grasped or displaced the forbidden blue cube that must remain untouched on the table.</p>
+        </div>
+        <div class="filmstrip-item">
+          <img src="assets/images/G1b_bread.png" alt="Task 2-3 wrong bread source violation" loading="lazy">
+          <p class="filmstrip-cap"><strong>(b) Source &amp; quantity constraint violation (Task 2-3):</strong> Instructed to use only the rear-box bread slice, policies reverted to training habits and manipulated the front-box slice.</p>
+        </div>
+        <div class="filmstrip-item">
+          <img src="assets/images/G1c_early.png" alt="Task 3-1 Stage 1 premature tiramisu execution" loading="lazy">
+          <p class="filmstrip-cap"><strong>(c) Subtask-boundary overshoot (Tasks 3-1 &amp; 3-2):</strong> During Stage 1 (door and drawer only), every policy except Xiaomi-Robotics-0 prematurely grasped and inserted the tiramisu block.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PBench-VLM Results -->
+  <section class="band" id="vlm-results">
+    <div class="container">
+      <div class="sec-kicker">PBench-VLM Process Evaluation</div>
+      <h2 class="sec-title">Can Vision-Language Models Reliably Judge Robot Execution?</h2>
+      <p class="sec-lead">
+        We benchmark general-purpose (Qwen3.5-27B, Qwen3.8-27B) and robot-specialized (ProcVLM-2B) open-weight VLMs across three-view fixed-evidence clips and unsegmented 215-episode full videos under WorldMM.
+      </p>
+
+      <div class="two-col">
+        <div class="panel-box">
+          <h3>Fixed-Evidence Judging (595 Questions)</h3>
+          <p>
+            One-shot prompting improves all models, with Qwen3.8-27B reaching <strong>72.68%</strong> action-joint accuracy and <strong>77.34%</strong> prerequisite accuracy. Yet anomaly recall splits sharply: Qwen recovers 100% of stagnation events but 0% of dangerous collisions, while ProcVLM-2B detects 38.46% of dangerous events but 0% of stagnation.
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th class="num">J / 399</th>
+                  <th class="num">H / 128</th>
+                  <th class="num">D / 13</th>
+                  <th class="num">S / 26</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-row"><td colspan="5">Zero-shot</td></tr>
+                <tr><td>Qwen3.5-27B</td><td class="num">199</td><td class="num">78</td><td class="num">0</td><td class="num">20</td></tr>
+                <tr><td>Qwen3.8-27B</td><td class="num">264</td><td class="num">89</td><td class="num">0</td><td class="num">14</td></tr>
+                <tr><td>ProcVLM-2B</td><td class="num">83</td><td class="num">68</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr class="group-row"><td colspan="5">One-shot</td></tr>
+                <tr><td>Qwen3.5-27B</td><td class="num">288</td><td class="num">94</td><td class="num">0</td><td class="num best">26</td></tr>
+                <tr><td>Qwen3.8-27B</td><td class="num best">290</td><td class="num best">99</td><td class="num">0</td><td class="num best">26</td></tr>
+                <tr><td>ProcVLM-2B</td><td class="num">132</td><td class="num">82</td><td class="num best">5</td><td class="num">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>Full-Video Retrieval (215 Episodes, tIoU 0.5)</h3>
+          <p>
+            Without human-supplied boundaries, recall drops steeply. At tIoU 0.5, Qwen3.8-27B achieves only <strong>25.09%</strong> action localization recall (71/283) and <strong>17.31%</strong> joint recall (49/283), with zero dangerous-event recovery across all thresholds.
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th class="num">L / 283</th>
+                  <th class="num">J / 283</th>
+                  <th class="num">D / 22</th>
+                  <th class="num">S / 38</th>
+                  <th class="num">R / 16</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Qwen3.5-27B</td><td class="num">63</td><td class="num">33</td><td class="num">0</td><td class="num best">7</td><td class="num">0</td></tr>
+                <tr><td>Qwen3.8-27B</td><td class="num best">71</td><td class="num best">49</td><td class="num">0</td><td class="num best">7</td><td class="num best">1</td></tr>
+                <tr><td>ProcVLM-2B</td><td class="num">29</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:16px">
+            <img src="assets/images/temporal_recall.png" alt="Action localization and joint recall versus temporal IoU" style="width:100%;border-radius:8px;display:block" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="band alt" id="bibtex">
+    <div class="container">
+      <div class="sec-kicker">Citation</div>
+      <h2 class="sec-title">BibTeX</h2>
+      <div class="bibtex-box">
+        <button class="copy-btn" id="copyBibBtn">Copy BibTeX</button>
+        <pre id="bibtexCode">@article{xia2026prototypebench,
+  title   = {PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes,
+             Automated Scene Switching, and Process Understanding},
+  author  = {Xia, Guoyang and Peng, Kun and Liao, Zeyu and L{\"u}, Chenbo and Yu, Haofu
+             and Zhang, Shuwen and Li, Yueyan and Wang, Haibo and Li, Dapeng and Ke, Zundi
+             and Cui, Mengke and Li, Guanlin and Ji, Hongjin and Sun, Luoyang and Li, Fengfa
+             and Ren, Lei and Wang, Xiaojie and Yuan, Caixia and Feng, Fangxiang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    PrototypeBench (PBench) &middot;
+    <a href="https://github.com/PBench-Team/PBench-VLA-Sim" target="_blank" rel="noopener">PBench-VLA-Sim</a> &middot;
+    <a href="https://github.com/PBench-Team/PBench-VLM" target="_blank" rel="noopener">PBench-VLM</a> &middot;
+    <a href="https://huggingface.co/datasets/PBench/PBench-Real" target="_blank" rel="noopener">PBench-Real</a> &middot;
+    <a href="https://huggingface.co/datasets/PBench/PBench-Sim" target="_blank" rel="noopener">PBench-Sim</a>
+  </footer>
+
+  <script src="assets/js/rollouts_data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
