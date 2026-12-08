@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrototypeBench — 面向真实世界机器人的可复现评测平台</title>
+  <meta name="description" content="PrototypeBench (PBench)：集成可复现 3D 打印场景、自动化换景机构与过程理解评测的真实世界机器人操作基准平台。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#"><span class="brand-dot"></span>PrototypeBench</a>
+      <div class="topbar-right">
+        <div class="nav-links">
+          <a href="#abstract">概览</a>
+          <a href="#platform">平台设计</a>
+          <a href="#rollouts">真机视频库</a>
+          <a href="#vla-results">VLA 评测</a>
+          <a href="#vlm-results">PBench-VLM</a>
+          <a href="#bibtex">引用</a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <a class="lang-opt" href="index.html" hreflang="en">EN</a>
+          <a class="lang-opt active" href="zh.html" aria-current="page">中文</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="accent-rule"></div>
+      <h1 class="hero-title">PrototypeBench</h1>
+      <p class="hero-subtitle">基于可复现场景、自动化换景与过程理解的真实世界机器人操作评测</p>
+
+      <div class="authors">
+        <span>Guoyang Xia<sup>1,*</sup></span>
+        <span>Kun Peng<sup>1,*</sup></span>
+        <span>Zeyu Liao<sup>1,*</sup></span>
+        <span>Chenbo L&uuml;<sup>1,*</sup></span>
+        <span>Haofu Yu<sup>1</sup></span>
+        <span>Shuwen Zhang<sup>1</sup></span>
+        <span>Yueyan Li<sup>1</sup></span>
+        <span>Haibo Wang<sup>1</sup></span>
+        <span>Dapeng Li<sup>1</sup></span>
+        <span>Zundi Ke<sup>1</sup></span>
+        <span>Mengke Cui<sup>1</sup></span>
+        <span>Guanlin Li<sup>1</sup></span>
+        <span>Hongjin Ji<sup>2,3</sup></span>
+        <span>Luoyang Sun<sup>4,5,3</sup></span>
+        <span>Fengfa Li<sup>3</sup></span>
+        <span>Lei Ren<sup>3</sup></span>
+        <span>Xiaojie Wang<sup>1</sup></span>
+        <span>Caixia Yuan<sup>1</sup></span>
+        <span>Fangxiang Feng<sup>1,&dagger;</sup></span>
+      </div>
+      <div class="affiliations">
+        <span><sup>1</sup>北京邮电大学</span>
+        <span><sup>2</sup>香港中文大学（深圳）</span>
+        <span><sup>3</sup>理想汽车</span>
+        <span><sup>4</sup>中国科学院自动化研究所</span>
+        <span><sup>5</sup>中国科学院大学</span>
+      </div>
+      <div class="author-notes"><sup>*</sup>共同第一作者 &nbsp;&middot;&nbsp; <sup>&dagger;</sup>通讯作者</div>
+
+      <!-- Resource Buttons -->
+      <div class="action-bar">
+        <a class="pill-btn primary" href="assets/PrototypeBench_Paper.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          论文（PDF）
+        </a>
+        <a class="pill-btn" href="https://github.com/PBench-Team/PBench-VLA-Sim" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          代码：PBench-VLA-Sim
+        </a>
+        <a class="pill-btn" href="https://github.com/PBench-Team/PBench-VLM" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          代码：PBench-VLM
+        </a>
+        <a class="pill-btn" href="https://github.com/PBench-Team/PBench-Hardware" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          硬件与 CAD 模型
+        </a>
+        <a class="pill-btn" href="https://huggingface.co/datasets/PBench/PBench-Real" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          数据集：PBench-Real
+        </a>
+        <a class="pill-btn" href="https://huggingface.co/datasets/PBench/PBench-Sim" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          数据集：PBench-Sim
+        </a>
+        <a class="pill-btn" href="https://huggingface.co/datasets/PBench/PBench-VLM" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          数据集：PBench-VLM
+        </a>
+        <a class="pill-btn" href="#bibtex">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          BibTeX
+        </a>
+      </div>
+
+      <!-- Featured Project Video -->
+      <div class="hero-video-wrap">
+        <div class="hero-video-inner">
+          <video controls playsinline preload="metadata" poster="assets/images/overview_poster.jpg">
+            <source src="assets/videos/overview.mp4" type="video/mp4">
+            当前浏览器不支持 HTML5 视频播放。
+          </video>
+        </div>
+      </div>
+      <p class="hero-video-caption">
+        <strong>系统演示：</strong>PrototypeBench 平台上的三轴自动化托盘换景机构与真实世界策略执行过程（为便于观察内部机械结构，拍摄时已拆除侧板与背板）。
+      </p>
+
+      <!-- Key Stats -->
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-num">9 任务 &middot; 4 类场景</div>
+          <div class="stat-label">模块化 3D 打印装置，覆盖橙/灰/白三档泛化条件</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">180 / 180 (100%)</div>
+          <div class="stat-label">连续自动化托盘换景测试零中断、100% 可靠完成</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">135 真机 &middot; 675 仿真</div>
+          <div class="stat-label">5 个 VLA 策略实机与仿真对照，Sim-to-Real 相关系数 r = 0.81</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">215 视频 &middot; 595 题</div>
+          <div class="stat-label">PBench-VLM 固定证据评判与全视频时序事件检索</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Abstract & Overview -->
+  <section class="band" id="abstract">
+    <div class="container">
+      <div class="sec-kicker">研究概览</div>
+      <h2 class="sec-title">摘要与系统架构</h2>
+
+      <div class="abstract-card">
+        <div class="abstract-card-inner">
+          面向视觉-语言-动作（VLA）策略的可靠真实世界评测，不仅需要标准化的任务场景，还需要可复现的物理换景过渡以及经过验证的过程理解评估。我们提出 <strong>PrototypeBench</strong>（PBench）——一个集成了模块化 3D 打印任务装置、经连续 180 次换景验证 100% 可靠的自动化托盘换景机构，以及基于显式规则的执行视频过程评估的机器人操作评测平台。
+          <strong>PBench-VLA</strong> 涵盖 4 大场景族共 9 项操作任务，系统考察加权部分得分、过程规则合规性与多阶段前置条件。在 135 局真实世界评测中，5 个 VLA 策略呈现出显著的任务相关性差异（归一化得分介于 19.91% 至 64.44%），并普遍暴露出对非目标物体约束与子任务边界的违规行为。在对应 MuJoCo 仿真场景的 675 局多随机种子测试中，仿真与真机成绩呈正相关（<em>r</em> = 0.81）且保持粗粒度能力梯队一致，但相邻模型在细粒度排名上出现反转，凸显了真机评测的不可替代性。
+          <strong>PBench-VLM</strong> 系统检验视觉语言模型（VLM）能否在给定片段、终点前置条件图像以及未切分完整视频上可靠评判机器人执行过程。在固定证据评测中，one-shot Qwen3.8-27B 取得了 72.68% 的动作联合准确度与 77.34% 的前置条件准确率；而在 215 个完整视频的无边界检索诊断中，tIoU 0.5 下的定位召回率与联合召回率分别仅为 25.09% 与 17.31%，且所有模型的危险事件召回率均为 0%。综上，这些发现揭示了当前策略合规性与自动视频裁判之间的显著差距，为推进可复现的真实世界机器人评测提供了实用基石。
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="assets/images/overview_figure.png" alt="PrototypeBench 系统总览图" loading="lazy">
+        <p class="figure-caption">
+          <strong>图 1. PrototypeBench 平台总览。</strong> (a) 模块化 3D 打印任务场景统一装配于标准托盘，明确规定几何结构、初始状态、语言指令、前置条件与加权评分规则。(b) 真实世界评测闭环流程示意图，涵盖托盘换景、策略执行与视觉过程检查。(c) 基准将 PBench-VLA 的策略执行得分与 PBench-VLM 的离线过程评估目标解耦。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform & Tasks -->
+  <section class="band alt" id="platform">
+    <div class="container">
+      <div class="sec-kicker">PBench-VLA 平台</div>
+      <h2 class="sec-title">可复现硬件、仿真数字孪生与任务套件</h2>
+      <p class="sec-lead">
+        所有任务装置均通过定位孔阵安装于共享的 450 &times; 450 mm 标准场景托盘，由三轴机构在 3 &times; 3 料架与 SO-101 机械臂工作区之间自动切换；同时提供对齐的 MuJoCo 3.5.0 仿真环境及每个域各 1,326 条示教数据。
+      </p>
+
+      <div class="tab-bar" data-tabs="platform">
+        <button class="tab-btn active" data-tab="plat-switch">自动化换景机构</button>
+        <button class="tab-btn" data-tab="plat-sim">真机与仿真三视角对照</button>
+        <button class="tab-btn" data-tab="plat-tasks">9 项任务与评分细则</button>
+      </div>
+
+      <!-- Tab 1: Scene Switching -->
+      <div class="tab-panel active" id="plat-switch">
+        <div class="figure-card" style="margin-top:0">
+          <img src="assets/images/scene_switching.png" alt="三轴自动化换景机构工程图" loading="lazy">
+          <p class="figure-caption">
+            <strong>三轴自动化场景切换机构。</strong> 步进电机驱动的丝杠直线模组在 3 &times; 3 料架与机器人工作区之间自动存取 450 &times; 450 mm 场景托盘。固定装置通过定位销装配于托盘孔阵，可移动物体底部嵌入磁铁以在转运过程中保持预设初始位姿。
+          </p>
+          <div class="spec-grid">
+            <div class="spec-item"><div class="k">托盘尺寸与料架</div><div class="v">450 &times; 450 mm &middot; 3 &times; 3</div></div>
+            <div class="spec-item"><div class="k">单次换景周期</div><div class="v">约 130 s / 次</div></div>
+            <div class="spec-item"><div class="k">X / Y / Z 理论分辨率</div><div class="v">2.78 / 2.78 / 6.25 &mu;m</div></div>
+            <div class="spec-item"><div class="k">实测换景可靠性</div><div class="v">180 / 180 (100%)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Sim-Real -->
+      <div class="tab-panel" id="plat-sim">
+        <div class="figure-card" style="margin-top:0">
+          <img src="assets/images/sim_real.png" alt="烤面包机场景真机与仿真三视角对照图" loading="lazy">
+          <p class="figure-caption">
+            <strong>真机与仿真三视角观测对照（烤面包机场景）。</strong> 上排：真实 SO-101 物理平台；下排：MuJoCo 3.5.0 仿真数字孪生。三列分别对应腕部（wrist）、左后（left-rear）与右后（right-rear）三路 640 &times; 480 RGB 相机（30 Hz 控制）。PBench-Real 与 PBench-Sim 各包含 1,326 条对齐的 LeRobot v2.1 示教轨迹，覆盖 48 条语义指令。
+          </p>
+          <div class="spec-grid">
+            <div class="spec-item"><div class="k">物理引擎</div><div class="v">MuJoCo 3.5.0 (1 ms)</div></div>
+            <div class="spec-item"><div class="k">控制频率与超时</div><div class="v">30 Hz &middot; 240 s / 阶段</div></div>
+            <div class="spec-item"><div class="k">对齐示教数据</div><div class="v">1,326 集 / 域</div></div>
+            <div class="spec-item"><div class="k">语义任务覆盖</div><div class="v">48 条英文指令</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Tasks Table -->
+      <div class="tab-panel" id="plat-tasks">
+        <div class="table-wrap" style="margin-top:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>任务</th>
+                <th>场景族与泛化条件</th>
+                <th>阶段数</th>
+                <th>操作内容与加权评分点（每轮满分 1.0）</th>
+                <th>核心考察维度</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1-1</strong></td>
+                <td>网格放置 &middot; 橙盘（已见）</td>
+                <td>1</td>
+                <td>抓取指令指定颜色方块（0.50）；稳定放入指定棋盘格（0.50）。</td>
+                <td>颜色与空间定位</td>
+              </tr>
+              <tr>
+                <td><strong>1-2</strong></td>
+                <td>积木分类 &middot; 灰盘（偏移）</td>
+                <td>1</td>
+                <td>红长方体与红 L 形积木入中红盒；蓝/绿长方体入小黄盒（抓放共 8 项，每项 0.125）。</td>
+                <td>颜色与形状属性组合</td>
+              </tr>
+              <tr>
+                <td><strong>1-3</strong></td>
+                <td>积木分类 &middot; 白盘（未见）</td>
+                <td>1</td>
+                <td>红方块入小红盒、黄方块入小蓝盒（抓放各 0.15）；全程不碰蓝方块并归位（0.40）。</td>
+                <td>选择性操作与禁止约束</td>
+              </tr>
+              <tr>
+                <td><strong>2-1</strong></td>
+                <td>烤面包机 &middot; 橙盘（已见）</td>
+                <td>2</td>
+                <td>S1：前盒面包入右槽、下拉灰杆、按黑钮。S2：按白钮、上抬灰杆、左槽面包入后盒（每项 0.125）。</td>
+                <td>来源区分与操作顺序</td>
+              </tr>
+              <tr>
+                <td><strong>2-2</strong></td>
+                <td>烤面包机 &middot; 灰盘（偏移）</td>
+                <td>2</td>
+                <td>S1：左槽面包入后盒、右槽入前盒。S2：前盒面包重装右槽、下拉灰杆、按黑钮（每项 0.125）。</td>
+                <td>多物体跨阶段状态转移</td>
+              </tr>
+              <tr>
+                <td><strong>2-3</strong></td>
+                <td>烤面包机 &middot; 白盘（未见）</td>
+                <td>1</td>
+                <td>仅取后盒面包入左槽、下拉灰杆、按黑钮（每项 0.25，误触前盒面包扣半）。</td>
+                <td>未见来源与数量约束</td>
+              </tr>
+              <tr>
+                <td><strong>3-1, 3-2</strong></td>
+                <td>微波炉 &middot; 橙盘 / 灰盘</td>
+                <td>3</td>
+                <td>S1：开门、拉抽屉。S2：放提拉米苏、推抽屉、关门、顺时针旋钮。S3：逆时针旋钮、开门、拉抽屉（每项 0.10）。</td>
+                <td>多阶段长程状态连续性</td>
+              </tr>
+              <tr>
+                <td><strong>3-3</strong></td>
+                <td>微波炉 &middot; 白盘（未见）</td>
+                <td>2</td>
+                <td>S1：拉出抽屉（0.20）。S2：抓放提拉米苏（各 0.10）、推抽屉、关门、顺时针旋钮（各 0.20）。</td>
+                <td>初始态与子任务重组</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Rollout Gallery -->
+  <section class="band" id="rollouts">
+    <div class="container wide">
+      <div class="sec-kicker">真实世界执行回放</div>
+      <h2 class="sec-title">交互式真机执行视频库（5 策略 &times; 9 任务）</h2>
+      <p class="sec-lead">
+        同屏对比 5 个微调 VLA 策略在全部 9 个任务上的代表性真机执行录像（共 45 局完整回放）。网页视频默认以 4&times; 倍速编码，选择 <code>0.25&times;</code> 即可按 1&times; 真实时间速度观看。
+      </p>
+
+      <div class="gallery-toolbar">
+        <div class="task-pills" id="taskPills"></div>
+        <div class="gallery-actions">
+          <select class="ctrl-select" id="rateSelect" title="播放倍速">
+            <option value="1">1&times;（真实 4&times; 速）</option>
+            <option value="0.5">0.5&times;（真实 2&times; 速）</option>
+            <option value="0.25">0.25&times;（真实 1&times; 速）</option>
+            <option value="1.5">1.5&times;（真实 6&times; 速）</option>
+          </select>
+          <button class="ctrl-btn" id="playVisibleBtn">播放当前全部</button>
+          <button class="ctrl-btn" id="pauseVisibleBtn">全部暂停</button>
+        </div>
+      </div>
+
+      <div id="galleryBody"></div>
+    </div>
+  </section>
+
+  <!-- VLA Benchmark Results -->
+  <section class="band alt" id="vla-results">
+    <div class="container">
+      <div class="sec-kicker">PBench-VLA 基准结果</div>
+      <h2 class="sec-title">真实世界与仿真策略评测对比</h2>
+      <p class="sec-lead">
+        5 个策略均在各自域内使用相同的 1,326 条示教数据微调 50,000 步（学习率 1&times;10<sup>&minus;5</sup>）。仿真得分与真实物理表现呈显著正相关（Pearson <em>r</em> = 0.81，Spearman <em>&rho;</em> = 0.80）并保持粗粒度能力梯队，但在第一、第二梯队内部均出现了细粒度排名反转。
+      </p>
+
+      <div class="tab-bar" data-tabs="vla">
+        <button class="tab-btn active" data-tab="vla-overview">真机与仿真总览</button>
+        <button class="tab-btn" data-tab="vla-real">真机逐任务得分（表 5）</button>
+        <button class="tab-btn" data-tab="vla-sim">仿真逐任务得分（表 D4）</button>
+      </div>
+
+      <!-- Tab 1: Real vs Sim -->
+      <div class="tab-panel active" id="vla-overview">
+        <div class="bar-chart-card">
+          <div class="bar-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--navy)"></span>真实世界（135 局，每任务 3 轮）</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--gold)"></span>MuJoCo 仿真（675 局，5 个推理种子）</span>
+          </div>
+          <div class="bar-rows">
+            <div class="bar-row">
+              <div class="bar-model">Xiaomi-Robotics-0</div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:64.44%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:47.26%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>64.44%</strong><br><span style="color:var(--gold);font-weight:700">47.26%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-model">&pi;<sub>0.5</sub></div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:54.26%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:50.13%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>54.26%</strong><br><span style="color:var(--gold);font-weight:700">50.13%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-model">&pi;<sub>0</sub></div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:42.96%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:30.54%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>42.96%</strong><br><span style="color:var(--gold);font-weight:700">30.54%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-model">LingBot-VLA-v2</div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:35.19%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:41.77%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>35.19%</strong><br><span style="color:var(--gold);font-weight:700">41.77%</span></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-model">LingBot-VLA</div>
+              <div class="bar-tracks">
+                <div class="bar-track"><div class="bar-fill real" style="width:19.91%"></div></div>
+                <div class="bar-track"><div class="bar-fill sim" style="width:25.56%"></div></div>
+              </div>
+              <div class="bar-vals"><strong>19.91%</strong><br><span style="color:var(--gold);font-weight:700">25.56%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>策略模型</th>
+                <th class="num">真机总分 / 27</th>
+                <th class="num">仿真均值 / 27</th>
+                <th class="num">真机归一化 (%)</th>
+                <th class="num">仿真归一化 (%)</th>
+                <th class="num">&Delta;（仿真 &minus; 真机，百分点）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>&pi;<sub>0.5</sub></td><td class="num">14.650</td><td class="num best">13.535</td><td class="num">54.26</td><td class="num best">50.13</td><td class="num neg">&minus;4.13</td></tr>
+              <tr><td>Xiaomi-Robotics-0</td><td class="num best">17.400</td><td class="num">12.760</td><td class="num best">64.44</td><td class="num">47.26</td><td class="num neg">&minus;17.19</td></tr>
+              <tr><td>LingBot-VLA-v2</td><td class="num">9.500</td><td class="num">11.278</td><td class="num">35.19</td><td class="num">41.77</td><td class="num pos">+6.58</td></tr>
+              <tr><td>&pi;<sub>0</sub></td><td class="num">11.600</td><td class="num">8.245</td><td class="num">42.96</td><td class="num">30.54</td><td class="num neg">&minus;12.43</td></tr>
+              <tr><td>LingBot-VLA</td><td class="num">5.375</td><td class="num">6.900</td><td class="num">19.91</td><td class="num">25.56</td><td class="num pos">+5.65</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Real-World Breakdown -->
+      <div class="tab-panel" id="vla-real">
+        <div class="table-wrap" style="margin-top:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>任务</th><th>场景</th>
+                <th class="num">Xiaomi-Robotics-0</th><th class="num">&pi;<sub>0.5</sub></th><th class="num">&pi;<sub>0</sub></th><th class="num">LingBot-VLA-v2</th><th class="num">LingBot-VLA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1-1</td><td>网格放置</td><td class="num best">2.500</td><td class="num">2.000</td><td class="num">1.500</td><td class="num">1.500</td><td class="num">1.500</td></tr>
+              <tr><td>1-2</td><td>积木分类</td><td class="num">2.250</td><td class="num best">3.000</td><td class="num">2.750</td><td class="num">2.750</td><td class="num">1.000</td></tr>
+              <tr><td>1-3</td><td>积木分类</td><td class="num">1.800</td><td class="num">1.650</td><td class="num">1.350</td><td class="num best">1.900</td><td class="num">0.750</td></tr>
+              <tr><td>2-1</td><td>烤面包机</td><td class="num best">2.625</td><td class="num">2.375</td><td class="num">1.750</td><td class="num">0.875</td><td class="num">0.875</td></tr>
+              <tr><td>2-2</td><td>烤面包机</td><td class="num best">1.000</td><td class="num">0.875</td><td class="num">0.750</td><td class="num">0.375</td><td class="num">0.250</td></tr>
+              <tr><td>2-3</td><td>烤面包机</td><td class="num best">1.125</td><td class="num">0.250</td><td class="num">0.500</td><td class="num">0.500</td><td class="num">0.000</td></tr>
+              <tr><td>3-1</td><td>微波炉</td><td class="num best">3.000</td><td class="num">2.400</td><td class="num">1.900</td><td class="num">1.600</td><td class="num">1.000</td></tr>
+              <tr><td>3-2</td><td>微波炉</td><td class="num best">1.700</td><td class="num">1.000</td><td class="num">1.100</td><td class="num">0.000</td><td class="num">0.000</td></tr>
+              <tr><td>3-3</td><td>微波炉</td><td class="num best">1.400</td><td class="num">1.100</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.000</td></tr>
+              <tr class="summary-row"><td colspan="2">总分 / 27</td><td class="num best">17.400</td><td class="num">14.650</td><td class="num">11.600</td><td class="num">9.500</td><td class="num">5.375</td></tr>
+              <tr class="summary-row"><td colspan="2">归一化得分 (%)</td><td class="num best">64.44%</td><td class="num">54.26%</td><td class="num">42.96%</td><td class="num">35.19%</td><td class="num">19.91%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Simulation Breakdown -->
+      <div class="tab-panel" id="vla-sim">
+        <div class="table-wrap" style="margin-top:0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>任务</th><th>场景</th>
+                <th class="num">&pi;<sub>0.5</sub></th><th class="num">Xiaomi-Robotics-0</th><th class="num">LingBot-VLA-v2</th><th class="num">&pi;<sub>0</sub></th><th class="num">LingBot-VLA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1-1</td><td>网格放置</td><td class="num">1.200 (&minus;0.800)</td><td class="num">1.400 (&minus;1.100)</td><td class="num">1.200 (&minus;0.300)</td><td class="num best">1.800 (+0.300)</td><td class="num">1.100 (&minus;0.400)</td></tr>
+              <tr><td>1-2</td><td>积木分类</td><td class="num best">2.525 (&minus;0.475)</td><td class="num">0.800 (&minus;1.450)</td><td class="num">2.375 (&minus;0.375)</td><td class="num">0.775 (&minus;1.975)</td><td class="num">1.475 (+0.475)</td></tr>
+              <tr><td>1-3</td><td>积木分类</td><td class="num best">0.900 (&minus;0.750)</td><td class="num">0.330 (&minus;1.470)</td><td class="num">0.390 (&minus;1.510)</td><td class="num">0.390 (&minus;0.960)</td><td class="num">0.180 (&minus;0.570)</td></tr>
+              <tr><td>2-1</td><td>烤面包机</td><td class="num">1.950 (&minus;0.425)</td><td class="num best">2.650 (+0.025)</td><td class="num">2.063 (+1.188)</td><td class="num">0.788 (&minus;0.963)</td><td class="num">1.363 (+0.488)</td></tr>
+              <tr><td>2-2</td><td>烤面包机</td><td class="num">1.200 (+0.325)</td><td class="num best">1.313 (+0.313)</td><td class="num">1.113 (+0.738)</td><td class="num">1.113 (+0.363)</td><td class="num">0.913 (+0.663)</td></tr>
+              <tr><td>2-3</td><td>烤面包机</td><td class="num">0.300 (+0.050)</td><td class="num best">1.088 (&minus;0.038)</td><td class="num">0.638 (+0.138)</td><td class="num">0.500 (0.000)</td><td class="num">0.350 (+0.350)</td></tr>
+              <tr><td>3-1</td><td>微波炉</td><td class="num">2.640 (+0.240)</td><td class="num best">2.980 (&minus;0.020)</td><td class="num">2.840 (+1.240)</td><td class="num">1.680 (&minus;0.220)</td><td class="num">0.950 (&minus;0.050)</td></tr>
+              <tr><td>3-2</td><td>微波炉</td><td class="num">1.580 (+0.580)</td><td class="num best">1.880 (+0.180)</td><td class="num">0.360 (+0.360)</td><td class="num">1.120 (+0.020)</td><td class="num">0.380 (+0.380)</td></tr>
+              <tr><td>3-3</td><td>微波炉</td><td class="num best">1.240 (+0.140)</td><td class="num">0.320 (&minus;1.080)</td><td class="num">0.300 (+0.300)</td><td class="num">0.080 (+0.080)</td><td class="num">0.190 (+0.190)</td></tr>
+              <tr class="summary-row"><td colspan="2">仿真平均总分 / 27</td><td class="num best">13.535 (&minus;1.115)</td><td class="num">12.760 (&minus;4.640)</td><td class="num">11.278 (+1.778)</td><td class="num">8.245 (&minus;3.355)</td><td class="num">6.900 (+1.525)</td></tr>
+              <tr class="summary-row"><td colspan="2">归一化得分 (%)</td><td class="num best">50.13% (&minus;4.13)</td><td class="num">47.26% (&minus;17.19)</td><td class="num">41.77% (+6.58)</td><td class="num">30.54% (&minus;12.43)</td><td class="num">25.56% (+5.65)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Qualitative Failure Modes -->
+      <h3 style="margin-top:38px;font-size:19px;color:var(--navy);font-family:'Source Serif 4','Noto Serif SC',Georgia,serif;">真实世界执行中的典型规则违规案例</h3>
+      <p style="margin-top:6px;font-size:14.5px;color:var(--muted);">
+        实机回放揭示了三类高频过程违规模式，单纯依靠终态二值成功标签无法有效捕捉。
+      </p>
+      <div class="filmstrip-stack">
+        <div class="filmstrip-item">
+          <img src="assets/images/G1a_blue.png" alt="任务 1-3 非目标蓝方块违规案例" loading="lazy">
+          <p class="filmstrip-cap"><strong>(a) 非目标物体约束违规（任务 1-3）：</strong>除 LingBot-VLA-v2 外，其余策略均抓取或碰动了指令要求全程保持不动的蓝色方块。</p>
+        </div>
+        <div class="filmstrip-item">
+          <img src="assets/images/G1b_bread.png" alt="任务 2-3 面包来源错误违规案例" loading="lazy">
+          <p class="filmstrip-cap"><strong>(b) 来源与数量约束违规（任务 2-3）：</strong>指令仅要求使用后盒面包片，但策略受训练先验影响转而操作前盒面包片或试图抓取两片。</p>
+        </div>
+        <div class="filmstrip-item">
+          <img src="assets/images/G1c_early.png" alt="任务 3-1 阶段 1 提前执行提拉米苏案例" loading="lazy">
+          <p class="filmstrip-cap"><strong>(c) 子任务边界越界（任务 3-1 与 3-2）：</strong>在阶段 1（仅要求开门并拉出抽屉）中，除 Xiaomi-Robotics-0 外的所有策略均提前抓取并放入了提拉米苏。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PBench-VLM Results -->
+  <section class="band" id="vlm-results">
+    <div class="container">
+      <div class="sec-kicker">PBench-VLM 过程理解评测</div>
+      <h2 class="sec-title">视觉语言模型能否可靠评判机器人执行过程？</h2>
+      <p class="sec-lead">
+        我们在三视角固定证据片段与基于 WorldMM 的 215 集未切分完整视频检索诊断上，系统评测了通用开源模型（Qwen3.5-27B、Qwen3.8-27B）与机器人专用模型（ProcVLM-2B）。
+      </p>
+
+      <div class="two-col">
+        <div class="panel-box">
+          <h3>固定证据评判（595 题）</h3>
+          <p>
+            One-shot 提示一致提升了全部模型表现，Qwen3.8-27B 达到 <strong>72.68%</strong> 动作联合准确度与 <strong>77.34%</strong> 前置条件准确率。但异常检测出现明显分化：Qwen 系列停滞召回率达 100%，危险事件却为 0%；而 ProcVLM-2B 检出 38.46% 危险事件，停滞召回却为 0%。
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>模型方法</th>
+                  <th class="num">联合 J / 399</th>
+                  <th class="num">前置 H / 128</th>
+                  <th class="num">危险 D / 13</th>
+                  <th class="num">停滞 S / 26</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-row"><td colspan="5">Zero-shot</td></tr>
+                <tr><td>Qwen3.5-27B</td><td class="num">199</td><td class="num">78</td><td class="num">0</td><td class="num">20</td></tr>
+                <tr><td>Qwen3.8-27B</td><td class="num">264</td><td class="num">89</td><td class="num">0</td><td class="num">14</td></tr>
+                <tr><td>ProcVLM-2B</td><td class="num">83</td><td class="num">68</td><td class="num">0</td><td class="num">0</td></tr>
+                <tr class="group-row"><td colspan="5">One-shot</td></tr>
+                <tr><td>Qwen3.5-27B</td><td class="num">288</td><td class="num">94</td><td class="num">0</td><td class="num best">26</td></tr>
+                <tr><td>Qwen3.8-27B</td><td class="num best">290</td><td class="num best">99</td><td class="num">0</td><td class="num best">26</td></tr>
+                <tr><td>ProcVLM-2B</td><td class="num">132</td><td class="num">82</td><td class="num best">5</td><td class="num">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3>全视频事件检索（215 集，tIoU 0.5）</h3>
+          <p>
+            不提供人工时间边界时召回率大幅下滑：在 tIoU = 0.5 阈值下，最强的 Qwen3.8-27B 动作定位召回率仅为 <strong>25.09%</strong>（71/283），动作联合召回率仅为 <strong>17.31%</strong>（49/283），且全部模型在各阈值下均未能召回任何危险事件（0/22）。
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>基座模型</th>
+                  <th class="num">定位 L / 283</th>
+                  <th class="num">联合 J / 283</th>
+                  <th class="num">危险 D / 22</th>
+                  <th class="num">停滞 S / 38</th>
+                  <th class="num">理由 R / 16</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Qwen3.5-27B</td><td class="num">63</td><td class="num">33</td><td class="num">0</td><td class="num best">7</td><td class="num">0</td></tr>
+                <tr><td>Qwen3.8-27B</td><td class="num best">71</td><td class="num best">49</td><td class="num">0</td><td class="num best">7</td><td class="num best">1</td></tr>
+                <tr><td>ProcVLM-2B</td><td class="num">29</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:16px">
+            <img src="assets/images/temporal_recall.png" alt="全视频检索动作定位与联合召回率随 tIoU 变化曲线" style="width:100%;border-radius:8px;display:block" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="band alt" id="bibtex">
+    <div class="container">
+      <div class="sec-kicker">论文引用</div>
+      <h2 class="sec-title">BibTeX</h2>
+      <div class="bibtex-box">
+        <button class="copy-btn" id="copyBibBtn">复制 BibTeX</button>
+        <pre id="bibtexCode">@article{xia2026prototypebench,
+  title   = {PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes,
+             Automated Scene Switching, and Process Understanding},
+  author  = {Xia, Guoyang and Peng, Kun and Liao, Zeyu and L{\"u}, Chenbo and Yu, Haofu
+             and Zhang, Shuwen and Li, Yueyan and Wang, Haibo and Li, Dapeng and Ke, Zundi
+             and Cui, Mengke and Li, Guanlin and Ji, Hongjin and Sun, Luoyang and Li, Fengfa
+             and Ren, Lei and Wang, Xiaojie and Yuan, Caixia and Feng, Fangxiang},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    PrototypeBench (PBench) &middot;
+    <a href="https://github.com/PBench-Team/PBench-VLA-Sim" target="_blank" rel="noopener">PBench-VLA-Sim</a> &middot;
+    <a href="https://github.com/PBench-Team/PBench-VLM" target="_blank" rel="noopener">PBench-VLM</a> &middot;
+    <a href="https://github.com/PBench-Team/PBench-Hardware" target="_blank" rel="noopener">PBench-Hardware</a> &middot;
+    <a href="https://huggingface.co/datasets/PBench/PBench-Real" target="_blank" rel="noopener">PBench-Real</a> &middot;
+    <a href="https://huggingface.co/datasets/PBench/PBench-Sim" target="_blank" rel="noopener">PBench-Sim</a> &middot;
+    <a href="https://huggingface.co/datasets/PBench/PBench-VLM" target="_blank" rel="noopener">PBench-VLM</a>
+  </footer>
+
+  <script src="assets/js/rollouts_data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -29,12 +29,20 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.65;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+}
+html[lang^="zh"] body {
+  line-height: 1.75;
+}
+html[lang^="zh"] .hero-title,
+html[lang^="zh"] .sec-title,
+html[lang^="zh"] .brand {
+  font-family: 'Source Serif 4', 'Noto Serif SC', 'Songti SC', Georgia, serif;
 }
 
 /* Sticky Top Navigation */
@@ -72,6 +80,11 @@ body {
   border-radius: 50%;
   background: linear-gradient(135deg, var(--navy), var(--gold));
 }
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -89,6 +102,33 @@ body {
 .nav-links a:hover {
   color: var(--navy);
   background: var(--bg-alt);
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.lang-opt {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  line-height: 1.2;
+  transition: background 0.15s, color 0.15s;
+}
+.lang-opt:hover {
+  color: var(--navy);
+}
+.lang-opt.active {
+  background: var(--navy);
+  color: #FFFFFF;
 }
 
 /* Hero Section */
